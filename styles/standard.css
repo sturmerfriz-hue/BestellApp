@@ -1,0 +1,23 @@
+:root {
+    --color-white: rgba(255, 255, 255, 1);
+      /*-> für Kategorien und Header, Footer */
+    --color-dark: rgba(231, 108, 31, 1);
+    --color-stars: rgba(250, 202, 172, 1);
+    --color-medium: rgba(231, 195, 173, 1);
+      /*-> für Scroll Balken */
+    --color-light: rgba(253, 234, 220, 1);
+      /*-> für Karten-Hintergrund und Basket-Überschrift */
+    --color-second: rgba(54, 53, 52, 1);
+      /*-> für Basket-Hintergrund und dunkler Text */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+.d-none {
+  display: none;
+}
