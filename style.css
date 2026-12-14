@@ -88,6 +88,11 @@ body {
   flex-direction: column;
   color: var(--color-second);
   height: 100vh;
+  overflow-x: clip;
+}
+
+body:has(.basket-dialog[open]) {
+    overflow: hidden;
 }
 
 main {
@@ -200,6 +205,7 @@ header {
 .dishes-and-basket-section {
   display: flex;
   justify-content: space-between;
+  isolation: isolate;
 }
 
 .category-seperator {
@@ -228,6 +234,18 @@ header {
   align-items: center;
   gap: 40px;
   height: 60px;
+  position: relative;
+}
+
+.h2-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * max(0px, (100vw - 1440px) / 2));
+  width: 100vw;
+  background-color: var(--color-dark);
+  z-index: -1;
 }
 
 .category-icon {

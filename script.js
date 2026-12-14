@@ -32,10 +32,22 @@ function renderEmptyBasket() {
 
 function renderFilledBasket() {
     renderShoppingCartIcon();
-    document.getElementById('#BasketAside').innerHTML = templateFilledBasket('Aside');
-    document.getElementById('#BasketDialog').innerHTML = templateFilledBasket('Dialog');
-    renderDishesInBasket('Aside');
-    renderDishesInBasket('Dialog');
+    renderBasketPosition('Aside');
+    renderBasketPosition('Dialog');
+}
+
+function renderBasketPosition(position) {
+    const basketRef = document.getElementById('#Basket' + position);
+    let listRef = document.getElementById('#ContainerChoosenDishes' + position);
+    const scrollPosition = listRef ? listRef.scrollTop : 0;
+
+    if (!listRef) {
+        basketRef.innerHTML = templateFilledBasket(position);
+        listRef = document.getElementById('#ContainerChoosenDishes' + position);
+    }
+
+    renderDishesInBasket(position);
+    listRef.scrollTop = scrollPosition;
 }
 
 function renderShoppingCartIcon() {
@@ -49,23 +61,29 @@ function renderDishesInBasket(position) {
     let subtotal = 0;
     const choosenDishesRef = document.getElementById(`#ContainerChoosenDishes${position}`);
     choosenDishesRef.innerHTML = "";
-    for (let indexBasket = 0; indexBasket < dishesInBasket.dishes.length; indexBasket++) {
-        const indexDish = dishesInBasket.dishes[indexBasket];
-        const amount = dishesInBasket.amounts[indexBasket];
-        const name = allDishes[indexDish].name;
-        const basketPrice = (amount * allDishes[indexDish].price);
 
-        subtotal += basketPrice;
-        choosenDishesRef.innerHTML += templateDishCartInBasket(position, indexDish, name, amount, basketPrice.toFixed(2).toString().replace(".", ",") + " €");
-        toggleDeleteIcon(position, indexDish, amount);
+    for (let indexBasket = 0; indexBasket < dishesInBasket.dishes.length; indexBasket++) {
+        subtotal += renderSingleBasketDish(position, indexBasket, choosenDishesRef);
     }
 
     renderMoneyCalculation(position, subtotal);
 }
 
+function renderSingleBasketDish(position, indexBasket, choosenDishesRef) {
+    const indexDish = dishesInBasket.dishes[indexBasket];
+    const amount = dishesInBasket.amounts[indexBasket];
+    const name = allDishes[indexDish].name;
+    const basketPrice = amount * allDishes[indexDish].price;
+    const formattedPrice = basketPrice.toFixed(2).replace(".", ",") + " €";
+
+    choosenDishesRef.insertAdjacentHTML("beforeend", templateDishCartInBasket(position, indexDish, name, amount, formattedPrice));
+    toggleDeleteIcon(position, indexDish, amount);
+    return basketPrice;
+}
+
 function toggleDeleteIcon(position, indexDish, amount) {
     if (amount == 1) {
-        document.getElementById(`#DeleteAll${indexDish}${position}`).classList.add("d-none");
+        document.getElementById(`#DeleteAll${indexDish}${position}`).style.visibility = "hidden";
     } else {
         document.getElementById(`#DeleteOne${indexDish}${position}`).innerHTML = `-`;
         document.getElementById(`#DeleteOne${indexDish}${position}`).classList.remove("btn-delete-one");
@@ -167,4 +185,3 @@ function closeConfirmationOverlay() {
     document.getElementById('#ConfirmationDialog').close();
 }
 
-document.addEventListener("DOMContentLoaded", init);

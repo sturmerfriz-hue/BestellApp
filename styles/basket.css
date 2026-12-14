@@ -31,6 +31,7 @@ aside > .basket {
     gap: 12px;
     width: 100%;
     overflow-y: scroll;
+    overscroll-behavior: contain;
     scrollbar-color: var(--color-medium) var(--color-second);
     scrollbar-width: thin;
 }
@@ -56,6 +57,14 @@ aside > .basket {
     display: flex;
     align-items: center;
     gap: 4px;
+}
+
+.amount-control span {
+    display: inline-block;
+    min-width: 32px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
 }
 
 .money-calculation {
