@@ -135,3 +135,8 @@ th {
     object-fit: contain;
     }
 }
+.empty-cart-icon { width: 120px; height: 120px; object-fit: contain; }
+aside > .basket { height: min(800px, calc(100dvh - 120px)); overflow: auto; }
+@media (max-width: 1279px) { aside > .basket { height: min(800px, calc(100dvh - 80px)); } }
+.choosen-dishes-container { min-height: 0; }
+@media (max-width: 768px) { dialog > .basket { max-height: calc(100dvh - 60px); overflow: auto; } }

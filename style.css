@@ -1,7 +1,7 @@
 /* content limitation */
 
 .wrapper {
-  padding: 0 calc((100% - 1440px) / 2);
+  padding: 0 max(0px, calc((100% - 1440px) / 2));
 }
 
 /* text-styling */
@@ -502,3 +502,39 @@ header {
     margin-right: 16px;
   }
 }
+
+/* Responsive menu layout: keep images beside the text while space permits. */
+html { scrollbar-gutter: stable; }
+.dishes-and-basket-section { position: relative; }
+.dishes-and-basket-section > section { flex: 1; min-width: 0; }
+.dishes-and-basket-section > aside { flex-shrink: 0; }
+.category-seperator { display: none; }
+.h2-container { background: var(--color-dark); margin-right: 0; gap: 24px; }
+.category-icon { margin-left: clamp(24px, 7vw, 120px); width: 100px; height: 90px; object-fit: contain; flex-shrink: 0; }
+.category-container { height: auto; padding: 32px 0 64px; }
+.dish-container { flex-direction: row; align-items: stretch; margin: 0 clamp(16px, 3vw, 48px); min-height: 144px; }
+.dish-img { width: clamp(120px, 13vw, 207px); height: 120px; flex-shrink: 0; }
+.name-and-description-container { min-width: 0; overflow-wrap: anywhere; }
+.price-and-add-container { flex-direction: column; flex-shrink: 0; }
+.price-and-add-container button { min-width: 104px; }
+@media (min-width: 769px) and (max-width: 1100px) {
+  .dish-container { flex-wrap: wrap; }
+  .price-and-add-container { flex-direction: row; width: 100%; align-items: center; }
+}
+@media (max-width: 768px) {
+  .dishes-and-basket-section > aside { display: none; }
+  .h2-container { flex-direction: row; justify-content: flex-start; gap: 16px; }
+  .category-icon { margin-left: 24px; width: 88px; height: 80px; }
+  .h2-container h2 { padding-bottom: 0; }
+  .dish-container { flex-wrap: wrap; }
+  .price-and-add-container { flex-direction: row; width: 100%; align-items: center; }
+  .dish-img { width: 150px; height: 120px; }
+}
+@media (max-width: 420px) {
+  .dish-container { gap: 12px; }
+  .dish-img { width: 100%; height: 160px; }
+  .name-and-description-container { flex-basis: 100%; }
+  .category-icon { margin-left: 16px; }
+  .h2-container h2 { font-size: 28px; }
+}
+.confirmation-overlay { max-width: calc(100vw - 32px); }
