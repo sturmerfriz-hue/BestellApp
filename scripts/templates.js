@@ -8,6 +8,7 @@ function templateDishContainer(indexDish, name, imageFilename, description, pric
     return `
         <div class="dish-container">
             <img class="dish-img"
+                loading="lazy" decoding="async" width="160" height="120"
                 src="./assets/img/${imageFilename}" 
                 alt="">
             <div class="name-and-description-container">

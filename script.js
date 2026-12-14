@@ -166,3 +166,5 @@ function showConfirmationOverlay() {
 function closeConfirmationOverlay() {
     document.getElementById('#ConfirmationDialog').close();
 }
+
+document.addEventListener("DOMContentLoaded", init);
